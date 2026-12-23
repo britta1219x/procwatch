@@ -1,0 +1,17 @@
+[Unit]
+Description=ProcWatch host resource metrics agent
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=procwatch
+Group=procwatch
+WorkingDirectory=/opt/procwatch/web/agent
+EnvironmentFile=/etc/procwatch/procwatch.env
+ExecStart=/usr/bin/python3 -u /opt/procwatch/web/agent/rocky_agent.py --interval 5
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

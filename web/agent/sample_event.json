@@ -1,0 +1,12 @@
+{
+  "event_uid": "rocky-demo-openat-001",
+  "event_type": "openat",
+  "pid": 4321,
+  "ppid": 4200,
+  "uid": 1000,
+  "username": "student",
+  "process_name": "cat",
+  "command_path": "/usr/bin/cat",
+  "target": "/etc/shadow",
+  "source": "demo"
+}

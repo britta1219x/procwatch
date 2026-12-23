@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProcWatch · 审计查询</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="audit.css?v=20260928-audit1"><link rel="stylesheet" href="auth.css?v=20260929-auth1"></head>
+<body><aside><div class="brand"><span>◈</span>ProcWatch</div><nav><a href="overview.html">概览</a><a href="resources.html">主机监控</a><a href="business.html">应用与业务</a><a href="index.html">实时事件</a><a href="alerts.html">告警中心</a><a class="active" href="audit.html">审计查询</a><a href="rules.html">规则管理</a></nav><div class="agent"><i></i>Agent 状态<br><small>Rocky Linux</small></div></aside>
+<main><h1>审计查询</h1><p class="subtitle">检索留存的原始主机事件，与告警合并或处理状态无关</p>
+<section class="panel filters"><form id="filter-form"><div class="audit-filters">
+<label>开始时间（本机时区）<input id="start" type="datetime-local" step="1"></label>
+<label>结束时间（含，本机时区）<input id="end" type="datetime-local" step="1"></label>
+<label>主机<select id="host_id"><option value="">全部主机</option></select></label>
+<label>事件来源<select id="source"><option value="">全部来源</option></select></label>
+<label>事件类型<select id="type"><option value="">全部</option><option value="execve">execve</option><option value="openat">openat</option><option value="connect">connect</option></select></label>
+<label>风险等级<select id="risk"><option value="">全部</option><option value="high">高危</option><option value="medium">中危</option><option value="low">低危</option></select></label>
+<label>PID（精确）<input id="pid" type="number" min="0" max="4294967295" step="1" placeholder="全部 PID"></label>
+<label>UID（精确）<input id="uid" type="number" min="0" max="4294967295" step="1" placeholder="全部 UID"></label>
+<label class="audit-keyword">关键词（字面匹配）<input id="q" maxlength="200" placeholder="进程、用户、程序路径、目标"></label>
+<label>每页条数<select id="page_size"><option value="20">20 条</option><option value="50" selected>50 条</option><option value="100">100 条</option><option value="200">200 条</option></select></label>
+<div class="audit-actions"><button id="search" type="submit">查询</button><button id="reset" type="button">重置</button></div>
+</div></form></section>
+<p id="message" role="status" aria-live="polite"></p>
+<section class="panel"><div class="title">查询结果 <span id="count"></span></div><p id="applied" class="subtitle"></p><p id="snapshot" class="subtitle"></p>
+<div class="audit-table"><table><thead><tr><th>编号 / 时间</th><th>主机 / 来源</th><th>类型</th><th>PID / PPID</th><th>用户</th><th>程序 / 路径证据</th><th>目标路径 / 地址</th><th>风险</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="audit-footer"><div><button id="prev" type="button">上一页</button> <span id="page"></span> <button id="next" type="button">下一页</button></div><button id="export" type="button">导出 CSV</button></div>
+<p id="export-note" class="subtitle"></p></section></main><script src="auth.js?v=20260929-auth1"></script><script src="audit.js?v=20260929-identity1"></script></body></html>

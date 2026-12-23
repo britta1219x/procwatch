@@ -1,0 +1,11 @@
+.handling-dialog{width:min(1200px,94vw);max-height:90vh;overflow:auto;background:#101d31;color:#e6edf7;border:1px solid #36506f;border-radius:12px;padding:24px;box-shadow:0 20px 80px #0009}
+.handling-dialog::backdrop{background:#020617bb}
+.handling-dialog p{line-height:1.6}
+.handling-dialog .handling-fields{display:grid;gap:14px;margin:18px 0}
+.handling-dialog label{display:grid;gap:8px}
+.handling-dialog textarea{box-sizing:border-box;width:100%;padding:12px;border:1px solid #36506f;border-radius:6px;background:#0d1829;color:#e6edf7;font:inherit;resize:vertical}
+.handling-dialog select{width:min(280px,100%)}
+.handling-dialog .handling-table{overflow:auto}
+.handling-dialog small{color:#aab8cf}
+button:disabled{opacity:.55;cursor:not-allowed}
+[data-message]{color:#7dd3fc;white-space:pre-wrap}

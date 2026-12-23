@@ -1,0 +1,15 @@
+[Unit]
+Description=ProcWatch demonstration student login service
+After=network.target
+
+[Service]
+Type=simple
+User=procwatch
+Group=procwatch
+WorkingDirectory=/opt/procwatch/web/agent
+ExecStart=/usr/bin/python3 -u /opt/procwatch/web/agent/demo_login.py serve
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

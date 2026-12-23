@@ -1,0 +1,20 @@
+[Unit]
+Description=ProcWatch eBPF event collection and upload bridge
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/procwatch/web/agent
+EnvironmentFile=/etc/procwatch/procwatch.env
+ExecStart=/usr/bin/python3 -u /opt/procwatch/web/agent/ebpf_bridge.py --bin-dir /opt/procwatch
+Restart=always
+RestartSec=5
+KillMode=mixed
+TimeoutStopSec=20
+StateDirectory=procwatch
+StateDirectoryMode=0700
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

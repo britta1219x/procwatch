@@ -32,10 +32,10 @@ src/%.bpf.o: src/%.bpf.c include/vmlinux.h
 src/openat_monitor.bpf.o: src/path_rules.h src/monitor_stats.h
 src/execve_monitor.bpf.o: src/monitor_stats.h
 
-procwatch_execve: src/execve_monitor.c src/monitor_stats.h include/execve_monitor.skel.h
+procwatch_execve: src/execve_monitor.c src/event_json.h src/monitor_stats.h include/execve_monitor.skel.h
 	$(CC) $(CFLAGS) -o $@ $< $(INCLUDES) $(LIBS)
 
-procwatch_openat: src/openat_monitor.c src/path_rules.h src/monitor_stats.h include/openat_monitor.skel.h
+procwatch_openat: src/openat_monitor.c src/event_json.h src/path_rules.h src/monitor_stats.h include/openat_monitor.skel.h
 	$(CC) $(CFLAGS) -o $@ $< $(INCLUDES) $(LIBS)
 
 test: tests/path_rules_test.c src/path_rules.h

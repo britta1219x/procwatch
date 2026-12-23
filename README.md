@@ -1,11 +1,31 @@
-# procwatch
+# ProcWatch：基于 eBPF 的 Linux 主机行为监控与安全审计平台
+
+本分支整合 Linux 采集器、Python Agent 和 Web 控制台。既可单独运行两个终端工具，也可接入管理端核查原始事件、处理告警、预览规则和查看资源变化。
+
+```text
+Linux → execve / openat → eBPF → Ring Buffer → C 用户态程序
+                                                ├─ 默认：终端表格
+                                                └─ --json → Bridge → SQLite 待发队列 ┐
+Linux /proc → 资源 Agent ──────────────────────────────────────────────────────────┤
+                                                                                  ↓
+                                                  管理端接收 → SQLite → Web 控制台
+```
+
+- [控制台、Agent 与部署说明](web/README.md)：首次安装、样例验证、HTTPS、备份与测试。
+- [内核和用户态采集](src/)：`make` 构建，`make test` 在不挂载探针时验证路径规则。
+- [采集服务](web/agent/)：Bridge 用 `--json` 启动本分支的两个二进制文件。不要混用只输出终端表格的旧版采集器。
+- [看板](web/static/)：资源趋势、进程快照、事件和审计检索、告警处置及规则预览。AI 接口默认关闭。
+- 范围：只采集两种系统调用的**入口请求**，不证明执行成功或读到文件内容。没有 `connect` 内核探针。示例数据和管理端的外连规则不等于实际网络采集。
+- 区分两层规则：内核路径筛选是静态的，管理端只能匹配已接收的事件，无法补采已被过滤的请求。
+
+## 单独运行采集器
 
 ![Linux](https://img.shields.io/badge/platform-Linux-FCC624?logo=linux&logoColor=black)
 ![eBPF](https://img.shields.io/badge/eBPF-CO--RE-5C2D91)
 ![C](https://img.shields.io/badge/language-C-A8B9CC?logo=c&logoColor=black)
 ![libbpf](https://img.shields.io/badge/userspace-libbpf-2F74C0)
 
-基于 eBPF、libbpf 与 CO-RE 的轻量级 Linux 进程行为监控工具。项目从内核 tracepoint 采集进程创建与敏感文件访问事件，通过 Ring Buffer 实时传递给用户态程序，适合用于主机安全审计学习和异常行为排查。
+基于 eBPF、libbpf 与 CO-RE 的轻量级 Linux 进程行为监控工具。项目从内核 tracepoint 采集程序执行与敏感文件打开请求，通过 Ring Buffer 实时传递给用户态程序，适合用于主机安全审计学习和异常行为排查。
 
 ## 架构
 
@@ -22,7 +42,7 @@ flowchart LR
 
 | 模块 | 监控点 | 输出字段 | 用途 |
 | --- | --- | --- | --- |
-| `procwatch_execve` | `sys_enter_execve` | 时间、PID、PPID、UID、进程名、执行路径 | 追踪进程创建与脚本执行链路 |
+| `procwatch_execve` | `sys_enter_execve` | 时间、PID、PPID、UID、进程名、执行路径 | 查看程序执行请求及父进程号 |
 | `procwatch_openat` | `sys_enter_openat` | 告警类型、时间、PID、UID、进程名、访问路径 | 审计 `/etc/passwd`、`/etc/shadow`、`/etc/sudoers` 与 `.ssh/` 路径访问 |
 
 ## 技术实现
@@ -57,7 +77,7 @@ sudo dnf install -y clang llvm bpftool gcc make libbpf-devel elfutils-libelf-dev
 ## 编译与运行
 
 ```bash
-git clone https://github.com/britta1219x/procwatch.git
+git clone --branch codex/procwatch-platform https://github.com/britta1219x/procwatch.git
 cd procwatch
 
 # 检查编译工具与内核 BTF，随后生成 vmlinux.h、BPF Skeleton 和可执行文件
@@ -66,7 +86,7 @@ make
 # 不依赖内核 BTF 的路径规则单元测试
 make test
 
-# 进程创建监控
+# 程序执行请求监控
 sudo ./procwatch_execve
 
 # 敏感文件访问监控
@@ -122,7 +142,6 @@ procwatch/
 
 # 触发敏感文件访问事件
 head -n 1 /etc/passwd
-sudo head -n 1 /etc/shadow
 ```
 
 按 `Ctrl+C` 可安全退出监控程序。
@@ -135,7 +154,7 @@ sudo head -n 1 /etc/shadow
 
 - 当前监控 `execve` 与 `openat` tracepoint，不覆盖 `execveat`、`openat2` 等其他入口。
 - 敏感路径规则在 eBPF 程序中静态定义，暂不支持运行时配置与白名单。
-- 事件仅输出到终端，暂不支持 JSON、文件持久化或远程告警。
+- 默认输出终端表格；加 `--json` 输出逐行 JSON，统计仍写入标准错误。持久化与告警需要单独配置 Bridge 和管理端。
 - 路径长度上限为 256 字节；超长路径可能被截断。
 - CO-RE 依赖目标内核 BTF；不提供 BTF 的旧内核需要额外适配。
 - 当前项目用于学习与审计辅助，不替代完整的 EDR、审计或入侵检测系统。
@@ -143,7 +162,7 @@ sudo head -n 1 /etc/shadow
 ## 后续计划
 
 - [ ] 增加白名单和可配置路径规则
-- [ ] 支持 JSON Lines 与文件持久化
+- [x] JSON Lines 输出、用户态队列和管理端 SQLite 存储
 - [ ] 增加事件速率、消费延迟与端到端丢失率统计
 - [ ] 补充自动化构建与多内核兼容性测试
 

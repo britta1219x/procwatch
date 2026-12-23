@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProcWatch · 规则管理</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="rules.css?v=20260929-1"><link rel="stylesheet" href="auth.css?v=20260929-auth1"></head>
+<body><aside><div class="brand"><span>◈</span>ProcWatch</div><nav><a href="overview.html">概览</a><a href="resources.html">主机监控</a><a href="business.html">应用与业务</a><a href="index.html">实时事件</a><a href="alerts.html">告警中心</a><a href="audit.html">审计查询</a><a class="active" href="rules.html">规则管理</a></nav><div class="agent"><i></i>Agent 状态<br><small>Rocky Linux</small></div></aside>
+<main><h1>规则管理</h1><p class="subtitle">先预览证据与影响，再提交有记录的规则变更</p>
+<section class="hint"><b>边界：</b> 默认规则保持不变，不按 root 或程序短名自动放行。配置只作用于新接收且首次评价的事件（含延迟上报）；不重算历史风险、不删除已有告警。规则只筛选已采集事件，不能扩大内核探针覆盖范围。</section>
+<p id="page-status" role="status"></p>
+<section id="editor" class="panel" hidden><div class="title"><span id="editor-title"></span><button id="close-editor">关闭</button></div>
+<p id="editor-info" class="subtitle"></p>
+<label class="check"><input id="rule-enabled" type="checkbox">启用此规则</label>
+<div id="file-options" class="rule-form"><label>精确目标（每行一个）<textarea id="exact-targets" rows="4" spellcheck="false"></textarea></label><label>目录前缀（每行一个，按 / 边界匹配）<textarea id="directory-prefixes" rows="4" spellcheck="false" placeholder="例如 /etc/sudoers.d/"></textarea></label></div>
+<p class="subtitle">路径须为规范绝对路径，不支持通配符；不解析符号链接或相对路径。默认不豁免任何 UID/程序。外连规则目前只检测已收到的 connect 事件。</p>
+<button id="preview-rule">只读预览影响</button><p id="editor-status" role="status"></p>
+<section id="preview-panel" hidden><div class="title">最近已接收事件 · 规则命中复核</div><p id="preview-summary"></p><p id="preview-warning" class="rule-warning"></p><div class="rule-table"><table><thead><tr><th>主机 / 来源</th><th>程序 / UID</th><th>路径证据（含事后快照）</th><th>目标</th><th>当前 / 草案命中</th><th>示例事件</th></tr></thead><tbody id="patterns"></tbody></table></div><p id="preview-note" class="subtitle"></p></section>
+<label class="reason">变更原因（必填，最多 1000 字）<textarea id="change-note" rows="3" maxlength="1000" placeholder="填写核验依据、预期影响和必要的回退说明；不要填写密码或密钥"></textarea></label>
+<label class="check"><input id="confirm-change" type="checkbox">我已核对预览与配置：停用或缩小范围会减少未来检测；命中减少不等于误报已证实。</label>
+<button id="save-rule" disabled>提交规则变更</button>
+<div class="title history-title">最近变更记录</div><div id="rule-history"></div>
+</section>
+<section class="panel"><div class="title">检测规则 <button id="refresh">刷新列表</button></div><div class="rule-table"><table><thead><tr><th>规则名称 / 版本</th><th>规则说明</th><th>风险级别</th><th>状态</th><th>操作</th></tr></thead><tbody id="rows"></tbody></table></div></section></main><script src="auth.js?v=20260929-auth1"></script><script src="rules.js?v=20260929-identity1"></script></body></html>

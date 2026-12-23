@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ProcWatch · 登录</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="auth.css"></head>
+<body class="login-page"><main class="login-main"><section class="panel login-card"><div class="brand"><span>◈</span>ProcWatch</div><h1>登录控制台</h1><p class="subtitle">仅限 Mac 本机访问 · Agent 使用独立上报通道</p>
+<form id="login-form"><label for="username">账号</label><input id="username" name="username" autocomplete="username" maxlength="64" required autofocus>
+<label for="password">密码</label><input id="password" name="password" type="password" autocomplete="current-password" maxlength="256" required>
+<button id="login-button" type="submit">登录</button></form><p id="login-message" role="status" aria-live="polite">正在检查账号配置…</p>
+<div id="setup-help" hidden><p>尚未配置账号。请在 Mac 终端运行：</p><code>python3 "$HOME/Library/Application Support/ProcWatch/console_auth.py" create-user admin</code><p>按提示设置至少 12 位密码，然后刷新本页。不要在聊天中发送密码。</p></div>
+<p class="subtitle login-note">会话无请求 20 分钟或登录满 8 小时后失效；服务重启、账号更新或退出后需重新登录。当前仍非公网部署版本。</p>
+</section></main><script src="login.js"></script></body></html>
